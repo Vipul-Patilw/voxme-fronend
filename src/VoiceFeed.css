@@ -1,0 +1,229 @@
+/* VoiceFeed.css */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f2f3f5;
+  }
+  
+  .feed-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 2rem 1rem;
+    background-color: #ffffff;
+    min-height: 100vh;
+  }
+  
+  .feed-title {
+    text-align: center;
+    color: #1da1f2;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    font-size: 2rem;
+  }
+  
+  .voice-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+    transition: 0.3s ease;
+  }
+  
+  .voice-card:hover {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+  
+  .voice-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  
+  .avatar {
+    background: #1da1f2;
+    color: white;
+    font-size: 1.5rem;
+    padding: 0.6rem;
+    border-radius: 50%;
+    margin-right: 0.75rem;
+  }
+  
+  .meta {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .username {
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .time {
+    font-size: 0.85rem;
+    color: #999;
+  }
+  
+  .voice-player {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  
+  .record-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #1da1f2;
+    color: white;
+    font-size: 1.4rem;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+  }
+  
+  .record-button:hover {
+    background-color: #168cd9;
+  }
+  
+  .record-button {
+    position: fixed;
+    background-color: #1da1f2;
+    color: white;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-direction: column;
+  }
+  
+  /* Only apply flex-direction: column when text is visible */
+  .record-button:hover,
+  .record-button.recording {
+    width: 130px;
+    height: 90px;
+    border-radius: 20px;
+    padding: 10px;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  
+  /* Center icon perfectly in circle mode */
+  .mic-icon {
+    font-size: 1.6rem;
+    transition: transform 0.3s ease;
+  }
+  
+  /* Animate pulsing icon when recording */
+  .recording .mic-icon {
+    animation: pulse 1s infinite;
+  }
+  
+  /* Hide text initially */
+  .button-text {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+    pointer-events: none;
+    height: 0;
+  }
+  
+  /* Show on hover or recording */
+  .record-button:hover .button-text,
+  .record-button.recording .button-text {
+    opacity: 1;
+    transform: translateY(0);
+    height: auto;
+  }
+  
+  .pulse-ring {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    animation: pulse-ring 1.2s infinite ease-in-out;
+    z-index: -1;
+  }
+  
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  
+  .popup {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  
+  .popup-actions button {
+    margin: 0 10px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1da1f2;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .popup-actions button:hover {
+    background-color: #0d8ddb;
+  }
+  
+  
